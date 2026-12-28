@@ -42,7 +42,8 @@ HELP = """Commands:
 /reset — clear this chat's history with this bot
 /tier free|gemini|paid — choose the model tier for this chat
 /tool <name> [args] — run a tool (calendar, gmail, notion, search)
-!<tool> <args> <question> — run a tool and let the bot use the result"""
+!<tool> <args> <question> — run a tool and let the bot use the result
+/homelab or !homelab — read-only homelab status (health check, pool, RAM, key services)"""
 
 
 @dataclass
@@ -226,6 +227,11 @@ class Orchestrator:
             return Reply("Sorry, you're not on this fleet's allow-list.", bot)
         if not text:
             return Reply("", bot)
+
+        # Read-only homelab status. Reached only after the allow-list check above.
+        if text.lower().split()[0] in {"/homelab", "!homelab"}:
+            from orchestrator.homelab_tools import homelab_status
+            return Reply(await homelab_status(), bot)
 
         if text.startswith("/"):
             handled = await self._command(persona, chat_id, text)

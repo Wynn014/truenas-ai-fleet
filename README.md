@@ -32,7 +32,9 @@ truenas-ai-fleet/
 ├── config.py                  # loads .env (python-dotenv) and sets defaults
 ├── orchestrator/
 │   ├── personas.py            # bot personas and channel routing
-│   └── core.py                # memory + tools + router, chat commands
+│   ├── core.py                # memory + tools + router, chat commands
+│   ├── homelab_tools.py       # read-only homelab status for /homelab and /brief
+│   └── study_notes_tools.py   # flashcards and quick notes for /study and /note
 ├── memory/store.py            # SQLite (data/memory.db) + Markdown (data/memory/*.md)
 ├── scheduler/routines.py      # daily check-in, weekly review
 ├── router/openrouter.py       # free / gemini / paid tiers, fallback, per-bot overrides
@@ -95,6 +97,21 @@ python3 -m venv .venv
 .venv/bin/python main.py --dry-run            # local simulation, no network
 .venv/bin/python main.py --run-routine weekly_review
 ```
+
+### Discord slash commands
+
+Slash commands are owner-only and sync to your server when DISCORD_GUILD_ID is set:
+
+| Command | What it does |
+| :--- | :--- |
+| /homelab | Live homelab status embed (service checks, storage pool, RAM, Blackbox) with a Refresh button |
+| /brief | Instant snapshot of homelab, calendar, study progress, and quick notes |
+| /study | One flashcard with Reveal, Easy, Hard, and Next buttons (Japanese, Mandarin, Python, Networking, Cloud) |
+| /note add, /note list, /note search | Quick notes saved on TrueNAS |
+| /fleet | Specialist bots and every command |
+| /help | Same as /fleet |
+
+The status checks read HOMELAB_NAS_IP, HOMELAB_ARCH_LAN_IP, HOMELAB_ARCH_TAILSCALE_IP, and HOMELAB_POOL_MOUNT from the environment, and fall back to placeholders.
 
 ### Chat commands
 
