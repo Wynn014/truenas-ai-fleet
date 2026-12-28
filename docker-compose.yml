@@ -1,0 +1,17 @@
+# AI Fleet v1 — local Docker or TrueNAS SCALE (Custom App / docker compose).
+# Reach it remotely over Tailscale; the bot only makes outbound connections
+# (Discord/Telegram polling), so no ports need to be published.
+services:
+  ai-fleet:
+    build: .
+    image: truenas-ai-fleet:v1
+    container_name: ai-fleet
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Manila
+    volumes:
+      - ./data:/app/data
+    # On TrueNAS, you can replace ./data with a dataset path, e.g.
+    # - /mnt/tank/apps/ai-fleet/data:/app/data

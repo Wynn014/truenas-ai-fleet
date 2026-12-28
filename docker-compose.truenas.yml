@@ -1,0 +1,20 @@
+# AI Fleet — TrueNAS SCALE Custom App (Discord-only)
+services:
+  ai-fleet:
+    build: /mnt/YOUR_POOL/homes/YOUR_USER/ai-fleet
+    image: truenas-ai-fleet:v1
+    container_name: ai-fleet
+    restart: unless-stopped
+    env_file:
+      - /mnt/YOUR_POOL/homes/YOUR_USER/ai-fleet/.env
+    environment:
+      - ENABLE_TELEGRAM=false
+      - TZ=Asia/Manila
+    volumes:
+      - /mnt/YOUR_POOL/homes/YOUR_USER/ai-fleet/data:/app/data
+    mem_limit: 384m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
